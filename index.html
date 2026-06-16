@@ -1,0 +1,1130 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ocean Rescue Summit 2026 | Restore Our Oceans, Rebuild Marine Life</title>
+  <meta name="description"
+    content="Join the Ocean Rescue Summit 2026. Participate in an interactive ocean cleanup game, restore coral reefs, discover marine life, and explore sustainable marine solutions.">
+  <meta name="author" content="Ocean Rescue Alliance">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap"
+    rel="stylesheet">
+
+  <!-- Core Styles -->
+  <link rel="stylesheet" href="styles.css">
+</head>
+
+<body class="murky-stage-0">
+  <!-- Murky Water Filter Overlay (starts visible, fades out as progress increases) -->
+  <div id="murky-overlay" class="murky-overlay"></div>
+
+  <!-- Light Rays Overlay (starts invisible, fades in as progress increases) -->
+  <div id="light-rays" class="light-rays"></div>
+
+  <!-- Floating controls: Profile Trigger Floating Panel -->
+  <div class="floating-controls">
+    <button id="profile-toggle" class="control-btn profile-trigger" aria-label="Open profile panel"
+      title="View Profile & Achievements">
+      <div class="profile-btn-content">
+        <svg viewBox="0 0 24 24" width="24" height="24">
+          <path fill="currentColor"
+            d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4M12,18C8.93,18 6.2,16.29 4.79,13.76C4.83,11.36 9.6,10 12,10C14.4,10 19.17,11.36 19.21,13.76C17.8,16.29 15.07,18 12,18Z" />
+        </svg>
+        <span class="badge-count" id="badge-count-alert">0</span>
+      </div>
+    </button>
+  </div>
+
+  <!-- Ambient Bubbles Canvas/Container -->
+  <div id="ambient-bubbles" class="ambient-bubbles"></div>
+
+  <!-- Header & Navigation -->
+  <header class="navbar">
+    <div class="nav-container">
+      <a href="#hero" class="nav-logo">
+        <svg class="logo-svg" viewBox="0 0 24 24" width="30" height="30">
+          <path fill="var(--color-primary)"
+            d="M12,20C7.58,20 4,16.42 4,12C4,7.58 7.58,4 12,4C16.42,4 20,7.58 20,12C20,16.42 16.42,20 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,5.5C9.5,5.5 7.5,7.5 7.5,10C7.5,13.5 12,18.5 12,18.5C12,18.5 16.5,13.5 16.5,10C16.5,7.5 14.5,5.5 12,5.5M12,12A2,2 0 0,1 10,10A2,2 0 0,1 12,8A2,2 0 0,1 14,10A2,2 0 0,1 12,12Z" />
+        </svg>
+        <span>Ocean Rescue <span class="accent-text">2026</span></span>
+      </a>
+
+      <nav class="nav-links" id="nav-links">
+        <a href="#hero">Home</a>
+        <a href="#cleanup-section">Cleanup Mission</a>
+        <a href="#collection-section">Marine Life</a>
+        <a href="#coral-section">Restore Reef</a>
+        <a href="#timeline-section">Timeline</a>
+        <a href="#register-section" class="btn-nav">Register Now</a>
+      </nav>
+
+      <div class="progress-nav-widget">
+        <span class="progress-label">Recovery: <strong id="progress-text">0%</strong></span>
+        <div class="progress-track-nav">
+          <div class="progress-bar-nav" id="progress-bar-nav" style="width: 0%"></div>
+        </div>
+      </div>
+
+      <button class="hamburger-menu" id="hamburger-menu" aria-label="Toggle menu">
+        <span></span>
+        <span></span>
+        <span></span>
+      </button>
+    </div>
+  </header>
+
+  <!-- Main Content -->
+  <main>
+    <!-- 1. Hero Section -->
+    <section id="hero" class="hero-section">
+      <div class="parallax-layer depth-back bg-gradient"></div>
+
+      <!-- Ambient Swimming Marine Life Container (Spawns items based on progress) -->
+      <div id="swimming-marine-life" class="swimming-marine-life"></div>
+
+      <!-- Floating Trash Container for Hero -->
+      <div id="hero-trash-container" class="trash-container"></div>
+
+      <div class="hero-content-wrapper">
+        <div class="hero-text scroll-reveal">
+          <span class="eyebrow">Interactive Summit & Restoration Experience</span>
+          <h1>Ocean Rescue <br><span class="gradient-text">Summit 2026</span></h1>
+          <p class="tagline">Restore Our Oceans. Rebuild Marine Life.</p>
+          <p class="hero-info">October 12–14, 2026 &bull; Svalbard Blue Center & Virtual World</p>
+
+          <div class="hero-actions">
+            <button id="btn-start-cleaning" class="btn btn-primary btn-glow">
+              <span class="btn-content">
+                <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor">
+                  <path
+                    d="M19.36 2.72L20.78 4.14L15.06 9.86L16.48 11.28L10.76 17H7V13.24L12.72 7.52L14.14 8.94L19.36 2.72M5.93 17.57C3.76 19.74 3.76 23.27 5.93 25.44S11.46 25.44 13.63 23.27L12.22 21.86C10.82 23.26 8.54 23.26 7.14 21.86C5.74 20.46 5.74 18.18 7.14 16.78L5.93 17.57Z" />
+                </svg>
+                Start Cleaning
+              </span>
+            </button>
+            <a href="#cleanup-section" class="btn btn-secondary">Explore Event</a>
+          </div>
+        </div>
+      </div>
+
+      <!-- Animated Waves at bottom of Hero -->
+      <div class="hero-waves">
+        <svg class="waves" xmlns="http://www.w3.org/2000/svg" viewBox="0 24 150 28" preserveAspectRatio="none"
+          shape-rendering="auto">
+          <defs>
+            <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s58 18 88 18 58-18 88-18 58 18 88 18v44h-352z" />
+          </defs>
+          <g class="parallax-waves">
+            <use href="#gentle-wave" x="48" y="0" fill="rgba(6, 19, 37, 0.7)" />
+            <use href="#gentle-wave" x="48" y="3" fill="rgba(6, 19, 37, 0.5)" />
+            <use href="#gentle-wave" x="48" y="5" fill="rgba(6, 19, 37, 0.3)" />
+            <use href="#gentle-wave" x="48" y="7" fill="var(--color-bg)" />
+          </g>
+        </svg>
+      </div>
+    </section>
+
+    <!-- 2. Cleanup Mission & Information Control -->
+    <section id="cleanup-section" class="section-padding cleanup-section">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="section-tag">Interactive Campaign</span>
+          <h2>Ocean Cleanup Game</h2>
+          <p>Every piece of debris you clear transforms the ecosystem and reveals details about the summit.</p>
+        </div>
+
+        <div class="cleanup-layout">
+          <!-- Game Status Board -->
+          <div class="glass-card status-board scroll-reveal">
+            <h3>Mission Status</h3>
+            <div class="mission-bar-container">
+              <div class="mission-bar-fill" id="mission-bar-fill" style="width: 0%"></div>
+              <span class="mission-pct" id="mission-pct">0%</span>
+            </div>
+
+            <div class="status-metrics">
+              <div class="metric-item">
+                <span class="metric-label">Trash Cleared</span>
+                <span class="metric-value" id="status-cleared">0 / 25</span>
+              </div>
+              <div class="metric-item">
+                <span class="metric-label">Ocean State</span>
+                <span class="metric-value status-level-text" id="status-level">Murky & Polluted</span>
+              </div>
+            </div>
+
+            <div class="mission-instructions">
+              <h4 class="mission-objective-title">Current Objective:</h4>
+              <p id="mission-objective-text" class="objective-pulsate">Click floating debris to begin. Find plastic
+                bottles, cups, fishing nets, and metal cans floating across the screen!</p>
+            </div>
+          </div>
+
+          <!-- Sandbox Cleanup Panel -->
+          <div class="glass-card game-sandbox-card scroll-reveal">
+            <div class="sandbox-header">
+              <h3>Direct Cleanup Bay</h3>
+              <p>Clean this concentrated zone to rapidly increase recovery progress!</p>
+            </div>
+            <div id="sandbox-aquarium" class="sandbox-aquarium">
+              <!-- Trash and facts will be scattered here, alongside bubbles -->
+              <div class="sandbox-placeholder-text">
+                <p>Click "Start Cleaning" or scroll around to start discovering trash</p>
+              </div>
+            </div>
+            <div class="sandbox-footer">
+              <button id="btn-respawn-trash" class="btn btn-secondary btn-small">Scatter More Trash</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 3. Marine Life Collection Grid -->
+    <section id="collection-section" class="section-padding collection-section">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="section-tag">Biodiversity Ledger</span>
+          <h2>Marine Species Collection</h2>
+          <p>Restore the ocean to unlock and return these beautiful creatures to their natural habitat.</p>
+        </div>
+
+        <div class="species-grid scroll-reveal">
+          <!-- Clownfish -->
+          <div class="glass-card species-card locked" id="species-clownfish" data-threshold="10">
+            <div class="species-img-wrapper">
+              <svg class="species-svg colored" viewBox="0 0 120 80">
+                <path fill="#FF7F27"
+                  d="M15,40 C40,15 70,20 95,35 C105,28 115,22 120,30 C120,42 115,58 120,50 C115,58 105,52 95,45 C70,60 40,65 15,40 Z" />
+                <path fill="#FFFFFF" stroke="#000000" stroke-width="1.5"
+                  d="M38,26 C35,32 35,48 38,54 C45,56 46,24 38,26 Z M72,32 C68,36 68,44 72,48 C76,49 78,31 72,32 Z" />
+                <path fill="#000000" d="M25,36 A3,3 0 1,0 25,42 A3,3 0 1,0 25,36" />
+                <!-- Fin details -->
+                <path fill="#FF7F27" stroke="#000000" d="M50,22 C48,12 58,15 62,24 Z M52,58 C50,68 60,65 64,56 Z" />
+              </svg>
+              <div class="lock-overlay">
+                <svg viewBox="0 0 24 24" width="30" height="30">
+                  <path fill="currentColor"
+                    d="M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10A2,2 0 0,1 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z" />
+                </svg>
+                <span>Unlocks at 10%</span>
+              </div>
+            </div>
+            <div class="species-info">
+              <h3>Clownfish</h3>
+              <p class="species-type">Coral Dweller</p>
+              <div class="species-detail-drawer">
+                <p class="spec-fact"></p>
+                <span class="status-badge">Status: Secure</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Seahorse -->
+          <div class="glass-card species-card locked" id="species-seahorse" data-threshold="25">
+            <div class="species-img-wrapper">
+              <svg class="species-svg colored" viewBox="0 0 100 80">
+                <path fill="#FFB90F" stroke="#B8860B" stroke-width="1"
+                  d="M50,5 C58,5 64,12 60,22 C58,26 52,28 50,30 C58,35 60,48 50,58 C42,66 46,75 52,80 C42,82 35,76 38,68 C40,62 38,54 42,46 C44,40 40,32 44,24 L38,20 C38,15 44,5 50,5 Z" />
+                <circle cx="48" cy="12" r="2.5" fill="#000000" />
+                <path fill="#FFD700" d="M40,24 Q30,28 38,34 Q32,40 42,44" fill="none" stroke="#B8860B"
+                  stroke-width="2" />
+              </svg>
+              <div class="lock-overlay">
+                <svg viewBox="0 0 24 24" width="30" height="30">
+                  <path fill="currentColor"
+                    d="M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10A2,2 0 0,1 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z" />
+                </svg>
+                <span>Unlocks at 25%</span>
+              </div>
+            </div>
+            <div class="species-info">
+              <h3>Seahorse</h3>
+              <p class="species-type">Shallow Bay Habitat</p>
+              <div class="species-detail-drawer">
+                <p class="spec-fact"></p>
+                <span class="status-badge">Status: Vulnerable</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Sea Turtle -->
+          <div class="glass-card species-card locked" id="species-turtle" data-threshold="45">
+            <div class="species-img-wrapper">
+              <svg class="species-svg colored" viewBox="0 0 100 80">
+                <!-- Colored Turtle -->
+                <path fill="#2E8B57" stroke="#1E5C3A" stroke-width="1.5"
+                  d="M30,40 C30,22 40,15 50,15 C60,15 70,22 70,40 C70,55 60,65 50,65 C40,65 30,55 30,40 Z" />
+                <path fill="#8FBC8F" d="M50,5 C54,5 56,10 50,15 C44,10 46,5 50,5 Z" />
+                <!-- Flippers -->
+                <path fill="#3CB371"
+                  d="M32,25 C18,15 10,20 18,32 C23,38 30,35 32,30 Z M68,25 C82,15 90,20 82,32 C77,38 70,35 68,30 Z" />
+                <path fill="#3CB371"
+                  d="M35,55 C25,62 20,68 28,72 C32,74 38,65 37,60 Z M65,55 C75,62 80,68 72,72 C68,74 62,65 63,60 Z" />
+                <!-- Shell design -->
+                <path fill="none" stroke="#1E5C3A" stroke-width="1" d="M50,22 L50,58 M36,32 L64,32 M34,46 L66,46" />
+              </svg>
+              <div class="lock-overlay">
+                <svg viewBox="0 0 24 24" width="30" height="30">
+                  <path fill="currentColor"
+                    d="M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10A2,2 0 0,1 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z" />
+                </svg>
+                <span>Unlocks at 45%</span>
+              </div>
+            </div>
+            <div class="species-info">
+              <h3>Sea Turtle</h3>
+              <p class="species-type">Migratory Navigator</p>
+              <div class="species-detail-drawer">
+                <p class="spec-fact"></p>
+                <span class="status-badge">Status: Endangered</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dolphin -->
+          <div class="glass-card species-card locked" id="species-dolphin" data-threshold="65">
+            <div class="species-img-wrapper">
+              <svg class="species-svg colored" viewBox="0 0 100 60">
+                <path fill="#4facfe"
+                  d="M5,42 C25,25 50,15 72,15 C82,15 90,20 98,25 C88,27 82,34 78,40 C63,44 45,46 25,48 C15,48 5,46 5,42 Z" />
+                <path fill="#00f2fe" d="M58,23 C50,20 30,22 18,35 C28,26 48,24 58,23 Z" opacity="0.4" />
+                <path fill="#4facfe" d="M60,16 L68,6 L70,16 Z" />
+                <circle cx="85" cy="22" r="2" fill="#000000" />
+              </svg>
+              <div class="lock-overlay">
+                <svg viewBox="0 0 24 24" width="30" height="30">
+                  <path fill="currentColor"
+                    d="M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10A2,2 0 0,1 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z" />
+                </svg>
+                <span>Unlocks at 65%</span>
+              </div>
+            </div>
+            <div class="species-info">
+              <h3>Dolphin</h3>
+              <p class="species-type">Sirenian Pod member</p>
+              <div class="species-detail-drawer">
+                <p class="spec-fact"></p>
+                <span class="status-badge">Status: Protected</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Manta Ray -->
+          <div class="glass-card species-card locked" id="species-mantaray" data-threshold="80">
+            <div class="species-img-wrapper">
+              <svg class="species-svg colored" viewBox="0 0 100 70">
+                <path fill="#2c3e50"
+                  d="M5,32 C28,26 40,15 50,15 C60,15 72,26 95,32 C78,40 64,44 50,44 C36,44 22,40 5,32 Z" />
+                <path fill="#ecf0f1"
+                  d="M40,15 C45,15 47,24 50,24 C53,24 55,15 60,15 C57,17 56,22 50,22 C44,22 43,17 40,15 Z" />
+                <path fill="none" stroke="#2c3e50" stroke-width="2" d="M50,44 L50,65" />
+                <!-- Horns -->
+                <path fill="#2c3e50" d="M43,15 C42,11 45,9 46,12 Z M57,15 C58,11 55,9 54,12 Z" />
+              </svg>
+              <div class="lock-overlay">
+                <svg viewBox="0 0 24 24" width="30" height="30">
+                  <path fill="currentColor"
+                    d="M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10A2,2 0 0,1 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z" />
+                </svg>
+                <span>Unlocks at 80%</span>
+              </div>
+            </div>
+            <div class="species-info">
+              <h3>Manta Ray</h3>
+              <p class="species-type">Gentle Ocean Giant</p>
+              <div class="species-detail-drawer">
+                <p class="spec-fact"></p>
+                <span class="status-badge">Status: Vulnerable</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Whale Shark -->
+          <div class="glass-card species-card locked" id="species-whaleshark" data-threshold="95">
+            <div class="species-img-wrapper">
+              <svg class="species-svg colored" viewBox="0 0 100 50">
+                <path fill="#1b2a47"
+                  d="M5,25 C20,20 45,10 70,12 C80,14 88,18 95,22 C88,25 82,30 75,32 C60,34 30,33 5,25 Z" />
+                <path fill="#1b2a47" d="M62,11 L68,3 L70,11 Z" />
+                <!-- Spots -->
+                <circle cx="30" cy="22" r="0.8" fill="#ffffff" />
+                <circle cx="35" cy="24" r="0.8" fill="#ffffff" />
+                <circle cx="40" cy="20" r="0.8" fill="#ffffff" />
+                <circle cx="45" cy="22" r="0.8" fill="#ffffff" />
+                <circle cx="50" cy="25" r="0.8" fill="#ffffff" />
+                <circle cx="55" cy="21" r="0.8" fill="#ffffff" />
+                <circle cx="60" cy="23" r="0.8" fill="#ffffff" />
+                <circle cx="65" cy="18" r="0.8" fill="#ffffff" />
+                <circle cx="70" cy="20" r="0.8" fill="#ffffff" />
+                <circle cx="75" cy="22" r="0.8" fill="#ffffff" />
+              </svg>
+              <div class="lock-overlay">
+                <svg viewBox="0 0 24 24" width="30" height="30">
+                  <path fill="currentColor"
+                    d="M18,8A2,2 0 0,1 20,10V20A2,2 0 0,1 18,22H6A2,2 0 0,1 4,20V10A2,2 0 0,1 6,8H7V6A5,5 0 0,1 12,1A5,5 0 0,1 17,6V8H18M12,3A3,3 0 0,0 9,6V8H15V6A3,3 0 0,0 12,3Z" />
+                </svg>
+                <span>Unlocks at 95%</span>
+              </div>
+            </div>
+            <div class="species-info">
+              <h3>Whale Shark</h3>
+              <p class="species-type">Largest Living Fish</p>
+              <div class="species-detail-drawer">
+                <p class="spec-fact"></p>
+                <span class="status-badge">Status: Endangered</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4. Coral Reef Restoration Mini-Game -->
+    <section id="coral-section" class="section-padding coral-section">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="section-tag">Interactive Workshop</span>
+          <h2>Coral Reef Restoration</h2>
+          <p>Bleached corals are starving due to rising temperatures and trash pollution. Anchor the fragmented coral
+            colonies back onto the bedrock to restore their colors.</p>
+        </div>
+
+        <div class="coral-restoration-grid">
+          <!-- Instruction / Status Panel -->
+          <div class="glass-card coral-status scroll-reveal">
+            <h3>Reef Status</h3>
+            <p>We discovered five fragmented colonies of healthy reef structure. Place them in their proper beds to
+              complete the restoration.</p>
+
+            <div class="coral-progress-wrapper">
+              <span class="coral-lbl">Restored Fragments: <strong id="coral-pieces-count">0 / 5</strong></span>
+              <div class="coral-progress-track">
+                <div class="coral-progress-bar" id="coral-progress-bar" style="width: 0%"></div>
+              </div>
+            </div>
+
+            <div class="coral-tip">
+              <strong>Guide:</strong> Click a floating fragment from the right bay. It will dynamically travel and
+              secure itself to the main reef bed!
+            </div>
+
+            <button id="btn-reset-coral" class="btn btn-secondary btn-small hidden">Re-damage Coral Reef</button>
+          </div>
+
+          <!-- Sandbox Area for placing Coral -->
+          <div class="glass-card coral-interactive-area scroll-reveal">
+            <div class="reef-aquarium-box">
+              <!-- Bedrock where fragments should go -->
+              <div class="bedrock-container" id="bedrock-container">
+                <!-- Bleached base reef SVG -->
+                <svg class="base-reef-svg" id="base-reef-svg" viewBox="0 0 400 300">
+                  <path class="reef-bedrock" d="M10,290 Q100,280 200,285 Q300,280 390,290 L390,300 L10,300 Z"
+                    fill="#4d5d6b" />
+
+                  <!-- Bleached silhouettes of where corals go -->
+                  <g class="silhouette-beds" opacity="0.25">
+                    <!-- Fragment 1 Bed (Left) -->
+                    <path d="M60,280 Q50,220 70,180 Q85,210 90,280" fill="none" stroke="#FFFFFF" stroke-width="6"
+                      stroke-linecap="round" />
+                    <!-- Fragment 2 Bed (Mid Left) -->
+                    <path d="M140,285 Q110,230 130,160 Q150,200 160,285" fill="none" stroke="#FFFFFF" stroke-width="8"
+                      stroke-linecap="round" />
+                    <!-- Fragment 3 Bed (Center Branchy) -->
+                    <path d="M200,285 Q200,180 200,110 M200,200 Q230,170 250,150 M200,160 Q160,140 145,130" fill="none"
+                      stroke="#FFFFFF" stroke-width="8" stroke-linecap="round" />
+                    <!-- Fragment 4 Bed (Mid Right) -->
+                    <path d="M280,282 Q310,210 295,150 Q280,200 270,282" fill="none" stroke="#FFFFFF" stroke-width="8"
+                      stroke-linecap="round" />
+                    <!-- Fragment 5 Bed (Right) -->
+                    <path d="M330,288 Q350,230 335,190 Q320,220 320,288" fill="none" stroke="#FFFFFF" stroke-width="6"
+                      stroke-linecap="round" />
+                  </g>
+
+                  <!-- Active Colored Corals (Grow on click fragment) -->
+                  <g class="colored-reefs">
+                    <path id="coral-c1" class="colored-coral-path" d="M60,280 Q50,220 70,180 Q85,210 90,280" fill="none"
+                      stroke="#ff7f50" stroke-width="6" stroke-linecap="round" />
+                    <path id="coral-c2" class="colored-coral-path" d="M140,285 Q110,230 130,160 Q150,200 160,285"
+                      fill="none" stroke="#ff6b6b" stroke-width="8" stroke-linecap="round" />
+                    <path id="coral-c3" class="colored-coral-path"
+                      d="M200,285 Q200,180 200,110 M200,200 Q230,170 250,150 M200,160 Q160,140 145,130" fill="none"
+                      stroke="#ff8e53" stroke-width="8" stroke-linecap="round" />
+                    <path id="coral-c4" class="colored-coral-path" d="M280,282 Q310,210 295,150 Q280,200 270,282"
+                      fill="none" stroke="#ff4757" stroke-width="8" stroke-linecap="round" />
+                    <path id="coral-c5" class="colored-coral-path" d="M330,288 Q350,230 335,190 Q320,220 320,288"
+                      fill="none" stroke="#ffa502" stroke-width="6" stroke-linecap="round" />
+                  </g>
+                </svg>
+
+                <div class="completion-banner hidden" id="reef-complete-banner">
+                  <h4>Reef Ecosystem Restored!</h4>
+                  <p>Bonus 15% progress awarded. Fish have returned!</p>
+                </div>
+              </div>
+
+              <!-- Coral Fragment Bay (Where broken pieces float wait to be clicked) -->
+              <div class="fragments-bay" id="fragments-bay">
+                <!-- Fragment 1 -->
+                <div class="coral-fragment" id="frag-1" data-index="1">
+                  <svg viewBox="0 0 50 80" width="30" height="48">
+                    <path d="M10,75 Q2,40 15,10 Q25,35 30,75" fill="none" stroke="#ff7f50" stroke-width="5"
+                      stroke-linecap="round" />
+                  </svg>
+                  <span class="tooltip">Place Fragment #1</span>
+                </div>
+                <!-- Fragment 2 -->
+                <div class="coral-fragment" id="frag-2" data-index="2">
+                  <svg viewBox="0 0 60 100" width="36" height="60">
+                    <path d="M40,90 Q10,40 30,10 Q50,45 50,90" fill="none" stroke="#ff6b6b" stroke-width="6"
+                      stroke-linecap="round" />
+                  </svg>
+                  <span class="tooltip">Place Fragment #2</span>
+                </div>
+                <!-- Fragment 3 -->
+                <div class="coral-fragment" id="frag-3" data-index="3">
+                  <svg viewBox="0 0 100 120" width="60" height="72">
+                    <path d="M50,110 Q50,40 50,10 M50,60 Q70,40 85,30 M50,40 Q20,20 10,10" fill="none" stroke="#ff8e53"
+                      stroke-width="6" stroke-linecap="round" />
+                  </svg>
+                  <span class="tooltip">Place Fragment #3</span>
+                </div>
+                <!-- Fragment 4 -->
+                <div class="coral-fragment" id="frag-4" data-index="4">
+                  <svg viewBox="0 0 60 100" width="36" height="60">
+                    <path d="M20,90 Q50,30 35,10 Q20,45 15,90" fill="none" stroke="#ff4757" stroke-width="6"
+                      stroke-linecap="round" />
+                  </svg>
+                  <span class="tooltip">Place Fragment #4</span>
+                </div>
+                <!-- Fragment 5 -->
+                <div class="coral-fragment" id="frag-5" data-index="5">
+                  <svg viewBox="0 0 50 80" width="30" height="48">
+                    <path d="M15,75 Q35,30 20,10 Q5,30 5,75" fill="none" stroke="#ffa502" stroke-width="5"
+                      stroke-linecap="round" />
+                  </svg>
+                  <span class="tooltip">Place Fragment #5</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. Summit Timeline & Agenda Section -->
+    <section id="timeline-section" class="section-padding timeline-section">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="section-tag">Agenda Overview</span>
+          <h2>Summit Timeline</h2>
+          <p>Explore our horizontal event schedule. Click on any block to expand speakers, timing, and descriptions.</p>
+        </div>
+
+        <!-- Horizontal Timeline Wrapper -->
+        <div class="timeline-wrapper scroll-reveal">
+          <div class="timeline-line"></div>
+          <div class="timeline-container" id="timeline-container">
+
+            <!-- Event 1 -->
+            <div class="timeline-node active" data-event="0">
+              <div class="node-dot"></div>
+              <div class="timeline-card">
+                <span class="event-time">Day 1 - 09:00 AM</span>
+                <h3>Opening Ceremony & Keynote</h3>
+                <span class="event-speaker">Dr. Sylvia Earle & Ocean Alliance</span>
+                <div class="event-details-content">
+                  <p>Welcome to Ocean Rescue Summit 2026. A call to global action, laying out the roadmap for restoring
+                    marine life, banning microplastics, and establishing international marine reserves.</p>
+                  <span class="event-location">Location: Blue Amphitheater & Live Virtual Stream</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Event 2 -->
+            <div class="timeline-node" data-event="1">
+              <div class="node-dot"></div>
+              <div class="timeline-card">
+                <span class="event-time">Day 1 - 02:00 PM</span>
+                <h3>Ocean Research & Tech Panel</h3>
+                <span class="event-speaker">Prof. David Attenborough (Guest) & MIT Labs</span>
+                <div class="event-details-content">
+                  <p>Presenting next-generation autonomous microplastic sweepers and bio-engineered algae designed to
+                    consume ocean pollutants safely. Discover the science of seabed restoration.</p>
+                  <span class="event-location">Location: Coral Innovation Pavilion</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Event 3 -->
+            <div class="timeline-node" data-event="2">
+              <div class="node-dot"></div>
+              <div class="timeline-card">
+                <span class="event-time">Day 2 - 10:00 AM</span>
+                <h3>Plastic Cleanup & Waste Management</h3>
+                <span class="event-speaker">Boyan Slat (The Ocean Cleanup)</span>
+                <div class="event-details-content">
+                  <p>Hands-on workshop detailing global river barrier initiatives and local community campaigns. Learn
+                    how to transform discarded nets into high-quality sustainable products.</p>
+                  <span class="event-location">Location: Great Hall & Workshop Room B</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Event 4 -->
+            <div class="timeline-node" data-event="3">
+              <div class="node-dot"></div>
+              <div class="timeline-card">
+                <span class="event-time">Day 2 - 04:00 PM</span>
+                <h3>Marine Technology Showcase</h3>
+                <span class="event-speaker">Dr. Robert Ballard & DeepSea Robotics</span>
+                <div class="event-details-content">
+                  <p>A live visual demonstration of underwater exploration vehicles and remote sensing tools mapping the
+                    ocean floor, showcasing deep-sea biodiversity hotspots and thermal vents.</p>
+                  <span class="event-location">Location: Deep Explorers Lab</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Event 5 -->
+            <div class="timeline-node" data-event="4">
+              <div class="node-dot"></div>
+              <div class="timeline-card">
+                <span class="event-time">Day 3 - 11:00 AM</span>
+                <h3>Conservation Awards & Grants</h3>
+                <span class="event-speaker">United Nations Environment Program</span>
+                <div class="event-details-content">
+                  <p>Celebrating the top grassroots ocean cleanups and providing $5M in grants to revolutionary
+                    ecological designs. Award ceremony for international marine protectors.</p>
+                  <span class="event-location">Location: Blue Amphitheater</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Event 6 -->
+            <div class="timeline-node" data-event="5">
+              <div class="node-dot"></div>
+              <div class="timeline-card">
+                <span class="event-time">Day 3 - 03:00 PM</span>
+                <h3>Closing Session & Global Treaty</h3>
+                <span class="event-speaker">World Marine Council Representative</span>
+                <div class="event-details-content">
+                  <p>Final declaration signing ceremony. Solidifying the 2026 Treaty on Ocean Protection, targeting a
+                    90% reduction of single-use plastics by the year 2035.</p>
+                  <span class="event-location">Location: Main Assembly Hall</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. Ocean Health Dashboard (Live Metrics) -->
+    <section id="dashboard-section" class="section-padding dashboard-section">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="section-tag">Global Impact</span>
+          <h2>Summit Live Dashboard</h2>
+          <p>Real-time metrics indicating the impact of our community's restoration efforts.</p>
+        </div>
+
+        <div class="dashboard-grid scroll-reveal">
+          <!-- Stat 1 -->
+          <div class="glass-card stat-card">
+            <div class="stat-icon-wrapper">
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor">
+                <path
+                  d="M19.36 2.72L20.78 4.14L15.06 9.86L16.48 11.28L10.76 17H7V13.24L12.72 7.52L14.14 8.94L19.36 2.72M5.93 17.57C3.76 19.74 3.76 23.27 5.93 25.44S11.46 25.44 13.63 23.27L12.22 21.86C10.82 23.26 8.54 23.26 7.14 21.86C5.74 20.46 5.74 18.18 7.14 16.78L5.93 17.57Z" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-numberCounter" id="dashboard-trash" data-target="15234">0</span>
+              <span class="stat-title">Plastic Items Removed</span>
+            </div>
+          </div>
+
+          <!-- Stat 2 -->
+          <div class="glass-card stat-card">
+            <div class="stat-icon-wrapper">
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor">
+                <path
+                  d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4M12,18C8.93,18 6.2,16.29 4.79,13.76C4.83,11.36 9.6,10 12,10C14.4,10 19.17,11.36 19.21,13.76C17.8,16.29 15.07,18 12,18Z" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-numberCounter" id="dashboard-species" data-target="6">0</span>
+              <span class="stat-title">Species Restored</span>
+            </div>
+          </div>
+
+          <!-- Stat 3 -->
+          <div class="glass-card stat-card">
+            <div class="stat-icon-wrapper">
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor">
+                <path
+                  d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6M12,8A4,4 0 0,0 8,12A4,4 0 0,0 12,16A4,4 0 0,0 16,12A4,4 0 0,0 12,8Z" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-numberCounter" id="dashboard-progress" data-target="100">0</span><span
+                class="stat-unit">%</span>
+              <span class="stat-title">Recovery Progress</span>
+            </div>
+          </div>
+
+          <!-- Stat 4 -->
+          <div class="glass-card stat-card">
+            <div class="stat-icon-wrapper">
+              <svg viewBox="0 0 24 24" width="36" height="36" fill="currentColor">
+                <path
+                  d="M16 17V19H2V17S2 13 9 13 16 17 16 17M12.5 7.5A3.5 3.5 0 1 0 9 11A3.5 3.5 0 0 0 12.5 7.5M15.96 13.08C16.77 13.58 17.7 14.27 18.2 15.28C18.2 15.28 22 15.28 22 17V19H18V17S18 14.18 15.96 13.08M15 4A3.5 3.5 0 1 1 11.5 7.5A3.5 3.5 0 0 0 15 4Z" />
+              </svg>
+            </div>
+            <div class="stat-info">
+              <span class="stat-numberCounter" id="dashboard-delegates" data-target="3824">0</span>
+              <span class="stat-title">Registered Activists</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 7. Secret Deep Sea Zone (Only unlocked/visible when progress >= 70%) -->
+    <section id="deep-sea-section" class="deep-sea-section locked hidden-deep-sea">
+      <!-- Portal screen when locked -->
+      <div id="deep-sea-portal" class="deep-sea-portal scroll-reveal">
+        <div class="portal-gateway">
+          <div class="portal-ring ring-1"></div>
+          <div class="portal-ring ring-2"></div>
+          <div class="portal-ring ring-3"></div>
+          <div class="portal-core">
+            <svg viewBox="0 0 24 24" width="48" height="48" fill="currentColor">
+              <path
+                d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4M12,18C8.93,18 6.2,16.29 4.79,13.76C4.83,11.36 9.6,10 12,10C14.4,10 19.17,11.36 19.21,13.76C17.8,16.29 15.07,18 12,18Z" />
+            </svg>
+          </div>
+        </div>
+        <div class="portal-text">
+          <h3>Secret Deep Sea Zone</h3>
+          <p id="portal-lock-text">Requires 70% Ocean Recovery to unlock portal. Click to open once unlocked!</p>
+        </div>
+      </div>
+
+      <!-- Deep Sea Exploration Zone contents (revealed after clicking portal once unlocked) -->
+      <div id="deep-sea-exploration" class="deep-sea-exploration-container hidden">
+        <button class="btn btn-secondary btn-small close-deep-sea-btn" id="close-deep-sea">Ascend to Surface</button>
+
+        <div class="deep-sea-header">
+          <span class="biolum-tag">Bioluminescent Depth (4,000m)</span>
+          <h2>Deep Sea Exploration</h2>
+          <p>Uncovering the bizarre, beautiful, and threatened ecosystems of the abyss.</p>
+        </div>
+
+        <div class="deep-sea-content">
+          <!-- Bioluminescent creatures -->
+          <div class="biolum-creatures">
+            <!-- Creature 1: Anglerfish -->
+            <div class="biolum-creature-card" id="creature-angler">
+              <div class="creature-glowing-graphic">
+                <svg viewBox="0 0 100 80" width="80" height="64">
+                  <!-- Anglerfish path with glowing light -->
+                  <path fill="#051c24" stroke="#00f2fe" stroke-width="1.5"
+                    d="M10,40 C30,10 50,15 70,30 C75,25 85,25 90,30 C85,35 88,45 80,48 C75,55 50,65 30,55 C15,48 5,45 10,40 Z" />
+                  <!-- Glowing Angler whip -->
+                  <path fill="none" stroke="#00ffb7" stroke-width="2" d="M50,16 Q65,-10 80,5" />
+                  <circle cx="80" cy="5" r="4" class="glowing-bulb" fill="#00ffb7" />
+                  <!-- Teeth -->
+                  <path d="M72,32 L75,37 L78,32 L81,37" stroke="#ffffff" stroke-width="1.5" fill="none" />
+                </svg>
+              </div>
+              <h4>Bioluminescent Anglerfish</h4>
+              <p>Uses an esca (lure) containing symbiotic bioluminescent bacteria to attract prey in total darkness.</p>
+            </div>
+
+            <!-- Creature 2: Atolla Jellyfish -->
+            <div class="biolum-creature-card" id="creature-jelly">
+              <div class="creature-glowing-graphic">
+                <svg viewBox="0 0 100 80" width="80" height="64">
+                  <!-- Jellyfish dome -->
+                  <path fill="#1a0c20" stroke="#ff4757" stroke-width="2" d="M20,40 C20,15 80,15 80,40 Z" />
+                  <path d="M20,40 Q25,35 30,40 Q35,35 40,40 Q45,35 50,40 Q55,35 60,40 Q65,35 70,40 Q75,35 80,40"
+                    fill="none" stroke="#ff4757" stroke-width="2" />
+                  <!-- Tentacles -->
+                  <path
+                    d="M30,42 Q25,60 30,75 M40,42 Q45,65 40,75 M50,42 Q45,60 55,75 M60,42 Q65,65 60,75 M70,42 Q75,60 70,75"
+                    fill="none" stroke="#ff4757" stroke-dasharray="2,2" />
+                </svg>
+              </div>
+              <h4>Atolla Jellyfish</h4>
+              <p>When threatened, it flashes bright blue circular rings like a security alarm, attracting larger
+                predators to eat its attacker.</p>
+            </div>
+          </div>
+
+          <!-- Deep Sea Facts & Badge -->
+          <div class="deep-sea-facts-panel glass-card">
+            <h3>Abyssal Discoveries</h3>
+            <ul class="deep-sea-facts-list">
+              <li>&bull; Deep-sea corals grow extremely slowly and can live for over 4,000 years.</li>
+              <li>&bull; Deep trenches accumulate vast deposits of microplastics due to gravity.</li>
+              <li>&bull; Deep seabed mining threatens unique ecosystems around hydrothermal vents.</li>
+            </ul>
+
+            <div class="abyss-badge-container">
+              <div class="abyss-badge locked" id="abyss-badge-item">
+                <svg viewBox="0 0 60 60" width="50" height="50">
+                  <polygon points="30,5 55,20 55,50 30,55 5,50 5,20" fill="none" stroke="#00f2fe" stroke-width="2" />
+                  <circle cx="30" cy="30" r="12" fill="none" stroke="#00ffb7" stroke-width="2" />
+                  <path d="M30,22 L30,38 M22,30 L38,30" stroke="#00ffb7" stroke-width="2" />
+                </svg>
+                <div class="badge-tooltip">
+                  <strong>Abyss Voyager</strong><br>Awarded for exploring the secret deep sea zone.
+                </div>
+              </div>
+              <span class="badge-title">Deep Sea Explorer Badge</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 8. Interactive FAQ (Floating Bubbles) -->
+    <section id="faq-section" class="section-padding faq-section">
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="section-tag">Help Desk</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Tap a floating bubble to release the answer and learn more details about the summit.</p>
+        </div>
+
+        <div class="faq-bubble-board">
+          <!-- Bouncing / Floating Question Bubbles Container -->
+          <div class="bubbles-field-container" id="bubbles-field-container">
+            <!-- Bubble 1 -->
+            <div class="faq-bubble-item" data-index="0">
+              <span>What is the Summit?</span>
+            </div>
+            <!-- Bubble 2 -->
+            <div class="faq-bubble-item" data-index="1">
+              <span>Who can attend?</span>
+            </div>
+            <!-- Bubble 3 -->
+            <div class="faq-bubble-item" data-index="2">
+              <span>Where is it?</span>
+            </div>
+            <!-- Bubble 4 -->
+            <div class="faq-bubble-item" data-index="3">
+              <span>Is it free?</span>
+            </div>
+          </div>
+
+          <!-- Expanding Answer Box -->
+          <div class="glass-card faq-answer-box scroll-reveal" id="faq-answer-box">
+            <div class="answer-placeholder">
+              <svg viewBox="0 0 24 24" width="48" height="48" fill="var(--color-primary)" opacity="0.3">
+                <path
+                  d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,17A2,2 0 1,1 14,15A2,2 0 0,1 12,17M12,13A1.5,1.5 0 0,1 10.5,11.5C10.5,10.25 11.75,9.5 12,9.5C12.5,9.5 13.5,10 13.5,11.5C13.5,12.5 12,12.5 12,13Z" />
+              </svg>
+              <p>Click a question bubble above to reveal the answer here.</p>
+            </div>
+            <div class="answer-content hidden" id="answer-content">
+              <h3 id="faq-answer-title">Question Title</h3>
+              <p id="faq-answer-text">Answer Text will appear here...</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. Event Registration Section -->
+    <section id="register-section" class="section-padding register-section">
+      <!-- Confetti Particles Container -->
+      <div id="confetti-container" class="confetti-container"></div>
+
+      <div class="container">
+        <div class="section-header scroll-reveal">
+          <span class="section-tag">Take Action</span>
+          <h2>Register for the Summit</h2>
+          <p>Join thousands of scientists, activists, and policymakers in rebuilding our blue planet.</p>
+        </div>
+
+        <div class="registration-form-wrapper scroll-reveal">
+          <!-- Form Panel -->
+          <div class="glass-card registration-card" id="registration-card">
+            <form id="summit-registration-form" novalidate>
+              <div class="form-group">
+                <label for="reg-name">Full Name</label>
+                <div class="input-wrapper">
+                  <input type="text" id="reg-name" placeholder="John Doe" required>
+                  <span class="val-indicator"></span>
+                </div>
+                <span class="error-msg" id="name-error">Please enter at least 3 letters</span>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-email">Email Address</label>
+                <div class="input-wrapper">
+                  <input type="email" id="reg-email" placeholder="john@example.com" required>
+                  <span class="val-indicator"></span>
+                </div>
+                <span class="error-msg" id="email-error">Please enter a valid email address</span>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-country">Country</label>
+                <div class="input-wrapper">
+                  <input type="text" id="reg-country" placeholder="Norway" required>
+                  <span class="val-indicator"></span>
+                </div>
+                <span class="error-msg" id="country-error">Please enter your country</span>
+              </div>
+
+              <div class="form-group">
+                <label for="reg-interest">Interest Area</label>
+                <select id="reg-interest" required>
+                  <option value="" disabled selected>Select an interest area</option>
+                  <option value="conservation">Marine Conservation & Science</option>
+                  <option value="pollution">Plastic Pollution & Waste Mitigation</option>
+                  <option value="technology">Underwater Exploration & Ocean Tech</option>
+                  <option value="policy">Maritime Policy & Blue Economy</option>
+                </select>
+              </div>
+
+              <button type="submit" class="btn btn-primary btn-glow form-submit-btn">
+                <span class="btn-content">Secure Summit Seat</span>
+              </button>
+            </form>
+          </div>
+
+          <!-- Success State Display -->
+          <div class="glass-card registration-success hidden" id="registration-success">
+            <div class="success-icon">
+              <svg viewBox="0 0 24 24" width="60" height="60" fill="none" stroke="var(--color-secondary)"
+                stroke-width="2">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h2>Thank You For Joining The Ocean Rescue Mission!</h2>
+            <p>Your registration for **Ocean Rescue Summit 2026** is successful. We've sent a boarding pass and access
+              keys to your email address.</p>
+            <div class="success-ticket">
+              <div class="ticket-header">
+                <span>SUMMIT BOARDING PASS</span>
+              </div>
+              <div class="ticket-body">
+                <div>
+                  <span class="ticket-label">Delegate Name</span>
+                  <span class="ticket-val" id="ticket-name">John Doe</span>
+                </div>
+                <div>
+                  <span class="ticket-label">Access Pass</span>
+                  <span class="ticket-val">Virtual Access &bull; Full Program</span>
+                </div>
+              </div>
+            </div>
+            <button class="btn btn-secondary btn-small" id="btn-reset-form">Register Another Seat</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-brand">
+          <h4>Ocean Rescue Summit 2026</h4>
+          <p>Protecting the heartbeat of the Earth. Supported by world conservation partners.</p>
+        </div>
+        <div class="footer-links">
+          <h5>Quick Links</h5>
+          <a href="#hero">Home</a>
+          <a href="#cleanup-section">Cleanup Mission</a>
+          <a href="#collection-section">Marine Species</a>
+          <a href="#coral-section">Reef Restoration</a>
+        </div>
+        <div class="footer-legal">
+          <p>&copy; 2026 Ocean Rescue Alliance. All rights reserved.</p>
+          <p>Designed for global marine conservation.</p>
+        </div>
+      </div>
+    </div>
+  </footer>
+
+  <!-- 10. Drawer Profile Panel (Achievements & Stats) -->
+  <div class="profile-drawer-overlay" id="profile-drawer-overlay"></div>
+  <aside class="profile-drawer" id="profile-drawer">
+    <div class="drawer-header">
+      <h3>Ocean Rescue Profile</h3>
+      <button class="close-drawer-btn" id="close-drawer" aria-label="Close profile drawer">&times;</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- User stats -->
+      <div class="drawer-section">
+        <h4>Your Contributions</h4>
+        <div class="contribution-stats">
+          <div class="stat-bubble">
+            <span class="stat-num" id="drawer-stat-cleared">0</span>
+            <span class="stat-lbl">Trash Cleared</span>
+          </div>
+          <div class="stat-bubble">
+            <span class="stat-num" id="drawer-stat-progress">0%</span>
+            <span class="stat-lbl">Recovery Rate</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Achievements Grid -->
+      <div class="drawer-section">
+        <h4>Badges & Achievements</h4>
+        <div class="badges-grid">
+          <!-- Achievement 1 -->
+          <div class="badge-item locked" id="badge-first-clean">
+            <div class="badge-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path fill="currentColor"
+                  d="M19.36 2.72L20.78 4.14L15.06 9.86L16.48 11.28L10.76 17H7V13.24L12.72 7.52L14.14 8.94L19.36 2.72Z" />
+              </svg>
+            </div>
+            <div class="badge-desc">
+              <h5>First Cleanup</h5>
+              <p>Removed your first piece of plastic waste.</p>
+            </div>
+          </div>
+
+          <!-- Achievement 2 -->
+          <div class="badge-item locked" id="badge-plastic-hunter">
+            <div class="badge-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path fill="currentColor"
+                  d="M12,20A8,8 0 0,1 4,12A8,8 0 0,1 12,4A8,8 0 0,1 20,12A8,8 0 0,1 12,20M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2Z" />
+              </svg>
+            </div>
+            <div class="badge-desc">
+              <h5>Plastic Hunter</h5>
+              <p>Cleared 10 pieces of floating ocean trash.</p>
+            </div>
+          </div>
+
+          <!-- Achievement 3 -->
+          <div class="badge-item locked" id="badge-coral-restorer">
+            <div class="badge-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path fill="currentColor"
+                  d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,4A2,2 0 0,1 14,6A2,2 0 0,1 12,8A2,2 0 0,1 10,6A2,2 0 0,1 12,4M12,18A6,6 0 0,1 6,12A6,6 0 0,1 12,6A6,6 0 0,1 18,12A6,6 0 0,1 12,18Z" />
+              </svg>
+            </div>
+            <div class="badge-desc">
+              <h5>Coral Restorer</h5>
+              <p>Successfully completed the coral restoration puzzle.</p>
+            </div>
+          </div>
+
+          <!-- Achievement 4 -->
+          <div class="badge-item locked" id="badge-marine-explorer">
+            <div class="badge-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path fill="currentColor"
+                  d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 17h-2v-2h2v2zm2.07-7.75l-.9.92C13.45 12.9 13 13.5 13 15h-2v-.5c0-1.1.45-2.1 1.17-2.83l1.24-1.26c.37-.36.59-.86.59-1.41 0-1.1-.9-2-2-2s-2 .9-2 2H7c0-2.76 2.24-5 5-5s5 2.24 5 5c0 1.04-.42 1.99-1.07 2.75z" />
+              </svg>
+            </div>
+            <div class="badge-desc">
+              <h5>Marine Explorer</h5>
+              <p>Discovered all 6 locked marine species.</p>
+            </div>
+          </div>
+
+          <!-- Achievement 5 -->
+          <div class="badge-item locked" id="badge-ocean-guardian">
+            <div class="badge-icon">
+              <svg viewBox="0 0 24 24" width="24" height="24">
+                <path fill="currentColor" d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+              </svg>
+            </div>
+            <div class="badge-desc">
+              <h5>Ocean Guardian</h5>
+              <p>Achieved over 70% ocean recovery rate.</p>
+            </div>
+          </div>
+
+          <!-- Achievement 6 -->
+          <div class="badge-item locked" id="badge-hero-100">
+            <div class="badge-icon">
+              <polygon fill="currentColor"
+                points="12,17.27 18.18,21 16.54,13.97 22,9.24 14.81,8.62 12,2 9.19,8.62 2,9.24 7.45,13.97 5.82,21" />
+            </div>
+            <div class="badge-desc">
+              <h5>100% Recovery Hero</h5>
+              <p>Achieved complete ocean recovery progress!</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </aside>
+
+  <!-- 11. New Species Discovered Alert Dialog Modal -->
+  <div class="modal-overlay" id="species-modal-overlay"></div>
+  <div class="modal-card species-modal" id="species-modal">
+    <div class="modal-accent-line"></div>
+    <span class="modal-eyebrow">New Species Discovered!</span>
+    <h2 id="modal-species-name">Green Sea Turtle</h2>
+    <div class="modal-body-content">
+      <div class="modal-img-container" id="modal-species-img">
+        <!-- Spawns colored species SVG here dynamically -->
+      </div>
+      <div class="modal-facts">
+        <div class="modal-fact-row">
+          <strong>Type:</strong> <span id="modal-species-type">Reptile</span>
+        </div>
+        <div class="modal-fact-row">
+          <strong>Status:</strong> <span id="modal-species-status" class="val-status">Endangered</span>
+        </div>
+        <p class="modal-desc" id="modal-species-desc">Description about the turtle lives here.</p>
+        <div class="modal-conservation-box">
+          <strong>Why they are in danger:</strong>
+          <p id="modal-species-danger">They consume drifting plastic bags which look like jellyfish, causing blocking in
+            their stomach.</p>
+        </div>
+      </div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-primary" id="btn-close-species-modal">Return to Cleanup</button>
+    </div>
+  </div>
+
+  <!-- 12. Floating Discoverable Fact Card (Slides in from bottom-right on bubble clicks) -->
+  <div class="fact-card-toast" id="fact-card-toast">
+    <div class="fact-toast-header">
+      <div class="fact-icon">
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="var(--color-primary)">
+          <path
+            d="M12,2A10,10 0 0,0 2,12A10,10 0 0,0 12,22A10,10 0 0,0 22,12A10,10 0 0,0 12,2M12,17A2,2 0 1,1 14,15A2,2 0 0,1 12,17M12,13A1.5,1.5 0 0,1 10.5,11.5C10.5,10.25 11.75,9.5 12,9.5C12.5,9.5 13.5,10 13.5,11.5C13.5,12.5 12,12.5 12,13Z" />
+        </svg>
+      </div>
+      <strong>Ocean Educational Fact</strong>
+      <button class="toast-close-btn" id="close-fact-toast">&times;</button>
+    </div>
+    <div class="fact-toast-body">
+      <p id="fact-toast-text">Fact details will go here...</p>
+    </div>
+  </div>
+
+  <!-- 13. Notification Toast System for Achievements -->
+  <div class="toast-notification-container" id="toast-container"></div>
+
+  <!-- Core JavaScript -->
+  <script src="app.js"></script>
+</body>
+
+</html>
